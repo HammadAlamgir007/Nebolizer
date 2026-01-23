@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/db';
 import Order from '@/models/Order';
 import { z } from 'zod';
+import { Resend } from 'resend';
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const orderSchema = z.object({
     name: z.string().min(3),
@@ -12,11 +15,44 @@ const orderSchema = z.object({
     source: z.string().optional()
 });
 
-// Simulate Email Sending
+// Send Email using Resend
 async function sendEmailNotification(order: any) {
-    console.log(`[EMAIL SIMULATION] Sending order confirmation to admin for Order #${order._id || 'TEMP-' + Date.now()}`);
-    console.log(`Details: ${order.name}, ${order.phone}, ${order.address}`);
-    return true;
+    try {
+        const { data, error } = await resend.emails.send({
+            from: process.env.EMAIL_FROM || 'onboarding@resend.dev',
+            to: process.env.EMAIL_TO || 'arsaqarslan@gmail.com',
+            subject: `New Order from ${order.name} - ARSAQ`,
+            html: `
+                <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                    <h2 style="color: #0077B6;">New Order Received!</h2>
+                    <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                        <h3 style="margin-top: 0;">Customer Details:</h3>
+                        <p><strong>Name:</strong> ${order.name}</p>
+                        <p><strong>Phone:</strong> ${order.phone}</p>
+                        <p><strong>City:</strong> ${order.city}</p>
+                        <p><strong>Address:</strong> ${order.address}</p>
+                        <p><strong>Quantity:</strong> ${order.productQty || 1}</p>
+                        <p><strong>Source:</strong> ${order.source || 'Web'}</p>
+                        <p><strong>Order ID:</strong> ${order._id || 'Pending'}</p>
+                    </div>
+                    <p style="color: #666; font-size: 14px;">
+                        Please contact the customer to confirm the order.
+                    </p>
+                </div>
+            `,
+        });
+
+        if (error) {
+            console.error('[EMAIL ERROR]', error);
+            return false;
+        }
+
+        console.log('[EMAIL SENT]', data);
+        return true;
+    } catch (error) {
+        console.error('[EMAIL EXCEPTION]', error);
+        return false;
+    }
 }
 
 export async function POST(req: Request) {
@@ -48,14 +84,14 @@ export async function POST(req: Request) {
             };
         }
 
-        // Send Notifications
+        // Send Email Notification
         await sendEmailNotification(order);
 
         return NextResponse.json({
             success: true,
             order,
             message: "Order placed successfully! We will contact you shortly.",
-            whatsappLink: `https://wa.me/923150789804?text=Order Confirmed! Order ID: ${order._id}`
+            whatsappLink: `https://wa.me/923390789804?text=Order Confirmed! Order ID: ${order._id}`
         }, { status: 201 });
 
     } catch (error: any) {

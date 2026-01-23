@@ -17,7 +17,7 @@ export function ContactUs() {
                             <Phone className="h-6 w-6 text-medical" />
                         </div>
                         <h3 className="font-bold text-lg mb-2">Phone</h3>
-                        <p className="text-gray-600">+92 315 0789804</p>
+                        <p className="text-gray-600">+92 339 0789804</p>
                         <p className="text-sm text-gray-400">Mon-Sat, 9am - 6pm</p>
                     </div>
 

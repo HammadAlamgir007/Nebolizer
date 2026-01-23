@@ -15,8 +15,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Portable Nebulizer Store",
-  description: "Breathe Freely Anywhere with our Portable Nebulizer",
+  title: "ARSAQ - Portable Nebulizer",
+  description: "Breathe Freely Anywhere with our Portable Nebulizer from ARSAQ",
 };
 
 export default function RootLayout({

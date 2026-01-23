@@ -3,8 +3,8 @@ import { Button } from "./ui/button"
 
 // Logic from PRD
 export function WhatsAppButton({
-    phoneNumber = "923150789804",
-    message = "Hello! I want to order the Portable Nebulizer Kit. Price: Rs. 1600. Please confirm my details.",
+    phoneNumber = "923390789804",
+    message = "Hello! I want to order the Portable Nebulizer. Price: Rs. 1600. Please confirm my details.",
     className
 }: { phoneNumber?: string, message?: string, className?: string }) {
 

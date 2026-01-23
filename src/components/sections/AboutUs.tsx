@@ -18,7 +18,7 @@ export function AboutUs() {
                             {/* Using one of the uploaded images */}
                             <Image
                                 src="/images/3.jpeg"
-                                alt="About NebulizerPro"
+                                alt="About ARSAQ"
                                 fill
                                 className="object-cover"
                             />
@@ -31,9 +31,9 @@ export function AboutUs() {
                         viewport={{ once: true }}
                         className="md:w-1/2 space-y-6"
                     >
-                        <h2 className="text-3xl font-bold text-gray-900">About NebulizerPro</h2>
+                        <h2 className="text-3xl font-bold text-gray-900">About ARSAQ</h2>
                         <p className="text-lg text-gray-600 leading-relaxed">
-                            At NebulizerPro, we believe that respiratory health shouldn't tie you down.
+                            At ARSAQ, we believe that respiratory health shouldn't tie you down.
                             Our mission is to provide medical-grade, accessible, and portable solutions for asthma and respiratory relief.
                         </p>
                         <p className="text-lg text-gray-600 leading-relaxed">
