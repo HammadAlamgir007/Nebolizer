@@ -42,6 +42,7 @@ export function OrderForm({ onSuccess }: { onSuccess: () => void }) {
             return
         }
 
+
         try {
             const res = await fetch("/api/orders", {
                 method: "POST",
@@ -55,6 +56,25 @@ export function OrderForm({ onSuccess }: { onSuccess: () => void }) {
                 console.error("API Error:", responseData)
                 throw new Error(responseData.error || "Failed to place order")
             }
+
+            // Send WhatsApp confirmation with order details
+            const totalPrice = quantity * 1800
+            const whatsappMessage = encodeURIComponent(
+                `✅ ORDER CONFIRMATION\n\n` +
+                `Thank you ${data.name}!\n\n` +
+                `📦 Order Details:\n` +
+                `• Product: Ultrasonic Portable Nebulizer\n` +
+                `• Quantity: ${quantity}\n` +
+                `• Price: Rs. ${totalPrice.toLocaleString()}\n` +
+                `• Payment: Cash on Delivery\n\n` +
+                `📍 Delivery Address:\n` +
+                `${data.address}, ${data.city}\n\n` +
+                `📞 Contact: ${data.phone}\n\n` +
+                `We will call you shortly to confirm your order. Thank you for choosing ARSAQ!`
+            )
+
+            // Open WhatsApp with confirmation message
+            window.open(`https://wa.me/${data.phone.replace(/\D/g, '')}?text=${whatsappMessage}`, '_blank')
 
             onSuccess()
         } catch (err: any) {
