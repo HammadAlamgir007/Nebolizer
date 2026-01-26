@@ -4,7 +4,7 @@ import { useState } from "react"
 import { z } from "zod"
 import { Button } from "../ui/button"
 import { Input } from "../ui/input"
-import { Loader2 } from "lucide-react"
+import { Loader2, Minus, Plus } from "lucide-react"
 
 // Simple Zod schema
 const orderSchema = z.object({
@@ -17,6 +17,7 @@ const orderSchema = z.object({
 export function OrderForm({ onSuccess }: { onSuccess: () => void }) {
     const [isLoading, setIsLoading] = useState(false)
     const [error, setError] = useState("")
+    const [quantity, setQuantity] = useState(1)
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
@@ -29,7 +30,7 @@ export function OrderForm({ onSuccess }: { onSuccess: () => void }) {
             phone: formData.get("phone") as string,
             address: formData.get("address") as string,
             city: formData.get("city") as string,
-            productQty: 1,
+            productQty: quantity,
             source: "Web"
         }
 
@@ -64,6 +65,9 @@ export function OrderForm({ onSuccess }: { onSuccess: () => void }) {
         }
     }
 
+    const incrementQuantity = () => setQuantity(prev => Math.min(prev + 1, 10))
+    const decrementQuantity = () => setQuantity(prev => Math.max(prev - 1, 1))
+
     return (
         <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
@@ -84,6 +88,34 @@ export function OrderForm({ onSuccess }: { onSuccess: () => void }) {
             <div className="space-y-2">
                 <label className="text-sm font-medium">Full Address</label>
                 <Input name="address" placeholder="House #, Street, Area" required />
+            </div>
+
+            <div className="space-y-2">
+                <label className="text-sm font-medium">Quantity</label>
+                <div className="flex items-center gap-3">
+                    <Button
+                        type="button"
+                        onClick={decrementQuantity}
+                        disabled={quantity <= 1}
+                        className="h-10 w-10 p-0 bg-gray-200 hover:bg-gray-300 text-gray-700"
+                    >
+                        <Minus className="h-4 w-4" />
+                    </Button>
+                    <div className="flex-1 text-center">
+                        <span className="text-2xl font-bold text-gray-900">{quantity}</span>
+                    </div>
+                    <Button
+                        type="button"
+                        onClick={incrementQuantity}
+                        disabled={quantity >= 10}
+                        className="h-10 w-10 p-0 bg-medical hover:bg-medical-dark text-white"
+                    >
+                        <Plus className="h-4 w-4" />
+                    </Button>
+                </div>
+                <p className="text-xs text-gray-500 text-center">
+                    Total: Rs. {(quantity * 1800).toLocaleString()}
+                </p>
             </div>
 
             {error && <p className="text-sm text-red-500">{error}</p>}

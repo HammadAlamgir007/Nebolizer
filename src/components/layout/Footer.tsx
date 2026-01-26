@@ -46,7 +46,7 @@ export function Footer() {
                             </li>
                             <li className="flex items-center gap-2">
                                 <MapPin className="h-4 w-4 text-medical" />
-                                <span>Lahore, Pakistan</span>
+                                <span className="text-xs">Sohni Road, Sector I10/4, Islamabad, Pakistan</span>
                             </li>
                         </ul>
                     </div>

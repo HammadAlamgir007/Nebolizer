@@ -53,8 +53,8 @@ export function Hero({ onOrderClick }: { onOrderClick: () => void }) {
                         {/* Price */}
                         <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-100">
                             <div className="flex items-baseline gap-3 mb-2">
-                                <span className="text-5xl font-bold text-gray-900">Rs. 1,600</span>
-                                <span className="text-2xl text-gray-400 line-through">Rs. 2,500</span>
+                                <span className="text-5xl font-bold text-gray-900">Rs. 1,800</span>
+                                <span className="text-2xl text-gray-400 line-through">Rs. 2,800</span>
                             </div>
                             <div className="inline-flex items-center gap-2 bg-red-500 text-white text-sm font-bold px-4 py-1.5 rounded-full">
                                 <Award className="h-4 w-4" />
@@ -79,14 +79,26 @@ export function Hero({ onOrderClick }: { onOrderClick: () => void }) {
                             ))}
                         </div>
 
-                        {/* CTA Button */}
-                        <Button
-                            size="xl"
-                            onClick={onOrderClick}
-                            className="w-full bg-gradient-to-r from-medical to-blue-600 hover:from-medical-dark hover:to-blue-700 text-white font-bold text-xl py-7 rounded-xl shadow-lg hover:shadow-xl transition-all"
-                        >
-                            Order Now - Cash on Delivery
-                        </Button>
+                        {/* CTA Buttons */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <Button
+                                size="xl"
+                                onClick={onOrderClick}
+                                className="w-full bg-gradient-to-r from-medical to-blue-600 hover:from-medical-dark hover:to-blue-700 text-white font-bold text-lg py-6 rounded-xl shadow-lg hover:shadow-xl transition-all"
+                            >
+                                Order Now - COD
+                            </Button>
+                            <Button
+                                size="xl"
+                                onClick={() => {
+                                    const message = encodeURIComponent('Hi! I want to order the Ultrasonic Portable Nebulizer (Rs. 1,800). Please confirm availability.');
+                                    window.open(`https://wa.me/923390789804?text=${message}`, '_blank');
+                                }}
+                                className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-bold text-lg py-6 rounded-xl shadow-lg hover:shadow-xl transition-all"
+                            >
+                                Order on WhatsApp
+                            </Button>
+                        </div>
 
                         {/* Trust Badge */}
                         <p className="text-center text-sm text-gray-500">

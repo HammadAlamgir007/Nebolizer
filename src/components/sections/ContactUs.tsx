@@ -26,7 +26,7 @@ export function ContactUs() {
                             <Mail className="h-6 w-6 text-medical" />
                         </div>
                         <h3 className="font-bold text-lg mb-2">Email</h3>
-                        <p className="text-gray-600">support@nebulizerpro.pk</p>
+                        <p className="text-gray-600">arsaqarslan@gmail.com</p>
                     </div>
 
                     <div className="flex flex-col items-center p-6 bg-white rounded-xl shadow-sm text-center">
@@ -34,8 +34,8 @@ export function ContactUs() {
                             <MapPin className="h-6 w-6 text-medical" />
                         </div>
                         <h3 className="font-bold text-lg mb-2">Office</h3>
-                        <p className="text-gray-600">Gulberg III, Lahore,</p>
-                        <p className="text-gray-600">Pakistan</p>
+                        <p className="text-gray-600">Sohni Road, Sector I10/4,</p>
+                        <p className="text-gray-600">Islamabad, Pakistan</p>
                     </div>
                 </div>
             </div>
