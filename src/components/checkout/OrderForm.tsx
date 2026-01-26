@@ -60,21 +60,21 @@ export function OrderForm({ onSuccess }: { onSuccess: () => void }) {
             // Send WhatsApp confirmation with order details
             const totalPrice = quantity * 1800
             const whatsappMessage = encodeURIComponent(
-                `✅ ORDER CONFIRMATION\n\n` +
-                `Thank you ${data.name}!\n\n` +
+                `🔔 NEW ORDER RECEIVED!\n\n` +
+                `👤 Customer: ${data.name}\n` +
+                `📞 Phone: ${data.phone}\n\n` +
                 `📦 Order Details:\n` +
                 `• Product: Ultrasonic Portable Nebulizer\n` +
                 `• Quantity: ${quantity}\n` +
-                `• Price: Rs. ${totalPrice.toLocaleString()}\n` +
+                `• Total Price: Rs. ${totalPrice.toLocaleString()}\n` +
                 `• Payment: Cash on Delivery\n\n` +
                 `📍 Delivery Address:\n` +
                 `${data.address}, ${data.city}\n\n` +
-                `📞 Contact: ${data.phone}\n\n` +
-                `We will call you shortly to confirm your order. Thank you for choosing ARSAQ!`
+                `⏰ Order Time: ${new Date().toLocaleString('en-PK', { timeZone: 'Asia/Karachi' })}`
             )
 
-            // Open WhatsApp with confirmation message
-            window.open(`https://wa.me/${data.phone.replace(/\D/g, '')}?text=${whatsappMessage}`, '_blank')
+            // Open WhatsApp to send order to business number
+            window.open(`https://wa.me/923390789804?text=${whatsappMessage}`, '_blank')
 
             onSuccess()
         } catch (err: any) {
